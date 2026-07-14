@@ -1,7 +1,8 @@
-import { ArrowRight, CheckCircle2, MessageCircle, Search, Store, Wrench, X } from "lucide-react";
+import { ArrowRight, CheckCircle2, MessageCircle, Store, Wrench, X } from "lucide-react";
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import SearchPanel from "../components/SearchPanel";
+import { useDemoSession } from "../utils/auth";
 
 const shopBenefits = [
   "Sadece dijital vitrinle başlayabilirsin",
@@ -54,6 +55,8 @@ const modules = [
 
 export default function HomePage() {
   const [selectedPackage, setSelectedPackage] = useState<(typeof packages)[number] | null>(null);
+  const { session, ready } = useDemoSession();
+  const showJoinActions = ready && !session;
 
   return (
     <>
@@ -61,22 +64,25 @@ export default function HomePage() {
         <div className="hero-slide hero-slide-one" aria-hidden="true" />
         <div className="hero-slide hero-slide-two" aria-hidden="true" />
         <div className="hero-overlay" aria-hidden="true" />
-        <div className="mx-auto grid max-w-7xl gap-10 px-4 py-12 sm:px-6 lg:grid-cols-[1.08fr_0.92fr] lg:px-8 lg:py-16">
+        <div className="mx-auto grid max-w-[100rem] gap-8 px-4 py-12 sm:px-6 lg:grid-cols-[1.02fr_0.98fr] lg:px-8 lg:py-16">
           <div className="self-center">
-            <span className="eyebrow">Denizli sanayi odaklı MVP</span>
+            <span className="eyebrow">Oto parçada yerel arama ağı</span>
             <h1 className="mt-5 max-w-3xl text-4xl font-extrabold tracking-tight text-white sm:text-5xl lg:text-6xl">
-              Aradığın oto parçasını sanayide hızlıca bul
+              Aradığın parçayı sanayide hızlıca bul
             </h1>
-            <p className="mt-5 max-w-2xl text-lg leading-8 text-slate-200">
-              Parça arayan müşterilerle yerel parçacıları buluştururken, dükkanlara vitrin, stok, depo ve cari modülleri sunuyoruz.
+            <p className="mt-5 max-w-xl text-lg leading-8 text-slate-200">
+              Yerel parçacıları, uygun parçaları ve dükkan iletişimlerini tek ekranda karşılaştır.
             </p>
             <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-              <Link className="btn btn-primary btn-lg" to="/parca-ara"><Search size={20} /> Parça Ara</Link>
-              <Link className="btn btn-light btn-lg" to="/parcaci-olarak-katil"><Store size={20} /> Parçacı Olarak Katıl</Link>
+              {showJoinActions && <Link className="btn btn-light btn-lg" to="/parcaci-olarak-katil"><Store size={20} /> Parçacı Olarak Katıl</Link>}
             </div>
           </div>
-          <div className="self-end rounded-lg border border-white/15 bg-white/10 p-4 shadow-panel backdrop-blur">
-            <SearchPanel />
+          <div className="self-center rounded-lg border border-white/20 bg-white/95 p-4 shadow-panel backdrop-blur sm:p-5">
+            <div className="mb-4">
+              <p className="text-sm font-extrabold text-ink">Hızlı parça arama</p>
+              <p className="mt-1 text-sm text-slate-600">Parça, araç ve şehir bilgisini gir; uygun sonuçlara geç.</p>
+            </div>
+            <SearchPanel dense />
           </div>
         </div>
       </section>
@@ -208,7 +214,7 @@ export default function HomePage() {
             </div>
 
             <div className="mt-6 flex flex-col gap-3 sm:flex-row">
-              <Link className="btn btn-primary flex-1" to="/parcaci-olarak-katil">Bu paketle başvur</Link>
+              {showJoinActions && <Link className="btn btn-primary flex-1" to="/parcaci-olarak-katil">Bu paketle başvur</Link>}
               <button className="btn btn-secondary flex-1" type="button" onClick={() => setSelectedPackage(null)}>Diğer paketlere bak</button>
             </div>
           </div>

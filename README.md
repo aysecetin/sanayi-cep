@@ -1,4 +1,4 @@
-# ⚙️ OtoParça Bul
+# Sanayi Cep
 
 Sanayideki oto yedek parça satan küçük dükkanları, parça arayan müşterilerle buluşturan modern bir MVP/prototip web uygulaması.
 
@@ -31,6 +31,14 @@ gibi modülleri ihtiyaca göre sunar.
 - Admin demo ekranı
 - Light/Dark mode
 - Mock data ile çalışan demo akışları
+- Kalıcı JSON veri deposuyla çalışan demo API
+- Mal kabul ve alış kaydı oluşturma
+- Parti bazlı stok takibi
+- FIFO maliyet yönetimi
+- Perakende kasa satış ekranı
+- Nakit, kart ve karma ödeme
+- Satış geçmişi ve satış iptali
+- Stok hareket kayıtları
 - Demo WhatsApp bağlantıları  
 
 ## Modüler Paket Mantığı
@@ -61,6 +69,11 @@ Dijital vitrin, stok, depo, cari, talep yönetimi ve panel istatistiklerini birl
 - Parçacı Profil
 - Parçacı Paneli
 - Stoklarım
+- Mal Kabul
+- Stok Partileri
+- Perakende Satış
+- Satış Geçmişi
+- Stok Hareketleri
 - Depolarım
 - Cari Hesaplar
 - Gelen Talepler
@@ -75,6 +88,36 @@ Dijital vitrin, stok, depo, cari, talep yönetimi ve panel istatistiklerini birl
 - Tailwind CSS
 - React Router
 - Lucide React Icons
+- Node.js HTTP API
+- Kalıcı JSON veri deposu
+
+## Yeni İşletme Modülleri
+
+### Mal Kabul
+
+Tedarikçi, depo, alış tarihi ve belge numarasıyla alış kaydı oluşturulur. Ürünler barkod, OEM kodu veya ürün koduyla bulunabilir. Ürün bulunamazsa aynı ekrandan hızlı ürün oluşturma yapılır.
+
+Her alış ayrı stok partisi olarak kaydedilir. Aynı ürün daha önce farklı fiyattan alınmış olsa bile yeni alış eski partiyle birleştirilmez.
+
+### Stok ve Partiler
+
+Stok ekranında ürün bazında toplam stok gösterilir. Satır açıldığında alış partileri, kalan miktar, alış fiyatı, lot numarası ve belge numarası görülebilir.
+
+### FIFO Satış
+
+Perakende satış tamamlandığında ürünler en eski stok partisinden düşülür. Bir satış birden fazla partiyi kullanabilir. Kullanılan parti miktarları satış detaylarında saklanır.
+
+Örnek:
+
+- İlk partiden 3 adet, alış fiyatı 50 TL
+- İkinci partiden 2 adet, alış fiyatı 65 TL
+- Toplam satış maliyeti: 280 TL
+
+### Ödeme ve Satış Geçmişi
+
+Kasa ekranında nakit, kart ve nakit + kart ödeme desteklenir. Nakit ödemede verilen tutar ve para üstü otomatik hesaplanır.
+
+Satış listesinde satış numarası, tarih, ödeme tipi, toplam tutar, maliyet, brüt kâr ve durum bilgileri görüntülenir. Satış iptal edilirse stok kullanılan partilere geri eklenir ve ters stok hareketi oluşturulur.
 
 ## Kurulum
 
@@ -82,6 +125,12 @@ Projeyi çalıştırmak için:
 
 ```bash
 npm install
+npm run server
+```
+
+Ayrı bir terminalde frontend'i başlatın:
+
+```bash
 npm run dev
 ```
 
@@ -99,10 +148,28 @@ http://127.0.0.1:5174/
 
 ## Komutlar
 
+API sunucusu:
+
+```bash
+npm run server
+```
+
 Geliştirme sunucusu:
 
 ```bash
 npm run dev
+```
+
+API ve frontend'i birlikte başlatma:
+
+```bash
+npm run dev:full
+```
+
+Testler:
+
+```bash
+npm test
 ```
 
 Production build:
@@ -131,14 +198,41 @@ Vercel bağlıysa `git push` sonrası canlı site otomatik güncellenir.
 
 ## Demo Notları
 
-- Backend yoktur.
-- Gerçek veritabanı yoktur.
 - Gerçek ödeme sistemi yoktur.
 - Gerçek kullanıcı girişi yoktur.
-- Veriler `src/data/mockData.ts` dosyasında mock data olarak tutulur.
+- Demo API `server/index.js` dosyasında çalışır.
+- İşletme modülleri `server/data/database.json` dosyasındaki kalıcı verilerle çalışır.
+- Vitrin sayfalarının bazıları hâlâ `src/data/mockData.ts` dosyasındaki demo verileri kullanır.
 - WhatsApp bağlantıları demo link formatındadır.
-- Stok ekleme gibi bazı işlemler sadece tarayıcı içi local state ile çalışır.
+- POS cihazı entegrasyonu yoktur; kart ödeme yalnızca ödeme tipi olarak kaydedilir.
+
+## API Uçları
+
+- `GET /api/bootstrap`
+- `GET /api/inventory`
+- `GET /api/stock-movements`
+- `POST /api/purchase-receipts`
+- `POST /api/sales`
+- `GET /api/sales`
+- `GET /api/sales/:id`
+- `POST /api/sales/:id/cancel`
+
+## Kalıcı Veri
+
+Demo verileri şu dosyada saklanır:
+
+```bash
+server/data/database.json
+```
+
+Bu prototipte dış veritabanı paketi kullanılmadan kalıcı JSON veri deposu tercih edilmiştir. API katmanı ayrı tutulduğu için ileride SQLite, PostgreSQL veya başka bir veritabanına taşınabilir.
+
+## Test Edilen Senaryolar
+
+- Birden fazla partiden FIFO ile satış yapılması
+- Stoktan fazla satışın engellenmesi
+- Nakit ödemede yetersiz verilen tutarın engellenmesi
 
 ## Sunum İçin Kısa Açıklama
 
-OtoParça Bul, küçük oto parçacılarını dijital vitrine taşıyan ve ihtiyaç halinde stok, depo ve cari modülleriyle destekleyen bir MVP prototiptir. Müşteri parça arar, uygun parçacıyı görür ve WhatsApp ya da telefonla hızlıca iletişime geçer. Parçacı ise sadece ihtiyacı olan modülleri kullanarak dijitalleşmeye düşük eforla başlayabilir.
+Sanayi Cep, küçük oto parçacılarını dijital vitrine taşıyan ve ihtiyaç halinde stok, depo ve cari modülleriyle destekleyen bir MVP prototiptir. Müşteri parça arar, uygun parçacıyı görür ve WhatsApp ya da telefonla hızlıca iletişime geçer. Parçacı ise sadece ihtiyacı olan modülleri kullanarak dijitalleşmeye düşük eforla başlayabilir.

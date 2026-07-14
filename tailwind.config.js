@@ -7,8 +7,8 @@ export default {
         ink: "#111827",
         steel: "#334155",
         line: "#E5E7EB",
-        amber: "#228B55",
-        mint: "#228B55",
+        amber: "#F97316",
+        mint: "#F97316",
       },
       boxShadow: {
         panel: "0 18px 55px rgba(17, 24, 39, 0.10)",

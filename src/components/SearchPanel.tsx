@@ -3,7 +3,7 @@ import { FormEvent, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { brands, cities } from "../data/mockData";
 
-export default function SearchPanel({ compact = false }: { compact?: boolean }) {
+export default function SearchPanel({ compact = false, dense = false }: { compact?: boolean; dense?: boolean }) {
   const navigate = useNavigate();
   const [query, setQuery] = useState("");
   const [brand, setBrand] = useState("");
@@ -18,7 +18,7 @@ export default function SearchPanel({ compact = false }: { compact?: boolean }) 
   }
 
   return (
-    <form onSubmit={submit} className={`search-panel ${compact ? "search-panel-compact" : ""}`}>
+    <form onSubmit={submit} className={`search-panel ${compact ? "search-panel-compact" : ""} ${dense ? "search-panel-dense" : ""}`}>
       <label>
         <span>Parça adı</span>
         <input value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Örn. Clio sol far" />

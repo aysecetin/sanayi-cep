@@ -1,0 +1,301 @@
+{
+  "companies": [
+    {
+      "id": "firma-denizli-oto",
+      "name": "Denizli Oto Far & Stop",
+      "city": "Denizli",
+      "district": "Merkezefendi"
+    }
+  ],
+  "users": [
+    {
+      "id": "user-admin",
+      "companyId": "firma-denizli-oto",
+      "name": "Demo Yönetici",
+      "role": "Firma yöneticisi",
+      "permissions": [
+        "PURCHASE_CREATE",
+        "SALE_CREATE",
+        "SALE_CANCEL",
+        "LOSS_SALE_APPROVE",
+        "STOCK_VIEW",
+        "COST_VIEW",
+        "REPORT_VIEW"
+      ]
+    },
+    {
+      "id": "user-cashier",
+      "companyId": "firma-denizli-oto",
+      "name": "Demo Kasiyer",
+      "role": "Kasiyer",
+      "permissions": [
+        "SALE_CREATE",
+        "STOCK_VIEW"
+      ]
+    }
+  ],
+  "suppliers": [
+    {
+      "id": "tedarikci-1",
+      "companyId": "firma-denizli-oto",
+      "name": "Ege Far Toptan",
+      "phone": "+90 258 111 22 33"
+    },
+    {
+      "id": "tedarikci-2",
+      "companyId": "firma-denizli-oto",
+      "name": "Anadolu Mekanik Dağıtım",
+      "phone": "+90 258 222 33 44"
+    }
+  ],
+  "warehouses": [
+    {
+      "id": "depo-ana",
+      "companyId": "firma-denizli-oto",
+      "name": "Ana Depo",
+      "location": "Denizli 2. Sanayi"
+    },
+    {
+      "id": "depo-kaporta",
+      "companyId": "firma-denizli-oto",
+      "name": "Kaporta Alanı",
+      "location": "Arka raf bölümü"
+    }
+  ],
+  "customers": [
+    {
+      "id": "musteri-1",
+      "companyId": "firma-denizli-oto",
+      "name": "Mehmet Kaya",
+      "phone": "+90 532 111 22 33"
+    },
+    {
+      "id": "musteri-2",
+      "companyId": "firma-denizli-oto",
+      "name": "Usta Garaj Servis",
+      "phone": "+90 258 111 22 33"
+    }
+  ],
+  "products": [
+    {
+      "id": "renault-clio-4-sol-far",
+      "companyId": "firma-denizli-oto",
+      "barcode": "868000000001",
+      "oemCode": "260605374R",
+      "productCode": "RF-CL4-SOL",
+      "name": "Renault Clio 4 Sol Far",
+      "brand": "Renault",
+      "vehicleBrand": "Renault",
+      "vehicleModel": "Clio 4",
+      "category": "Far ve Stop",
+      "shelfLocation": "A-03",
+      "minimumStock": 4,
+      "salePrice": 3850,
+      "taxRate": 20
+    },
+    {
+      "id": "fiat-egea-on-tampon",
+      "companyId": "firma-denizli-oto",
+      "barcode": "868000000002",
+      "oemCode": "735620843",
+      "productCode": "FT-EGEA-TMP",
+      "name": "Fiat Egea Ön Tampon",
+      "brand": "Fiat",
+      "vehicleBrand": "Fiat",
+      "vehicleModel": "Egea",
+      "category": "Kaporta",
+      "shelfLocation": "T-01",
+      "minimumStock": 3,
+      "salePrice": 2950,
+      "taxRate": 20
+    },
+    {
+      "id": "volkswagen-golf-7-debriyaj-seti",
+      "companyId": "firma-denizli-oto",
+      "barcode": "868000000003",
+      "oemCode": "04L141015",
+      "productCode": "VW-G7-DEB",
+      "name": "Volkswagen Golf 7 Debriyaj Seti",
+      "brand": "Volkswagen",
+      "vehicleBrand": "Volkswagen",
+      "vehicleModel": "Golf 7",
+      "category": "Mekanik",
+      "shelfLocation": "M-02",
+      "minimumStock": 2,
+      "salePrice": 7600,
+      "taxRate": 20
+    }
+  ],
+  "stockBatches": [
+    {
+      "id": "parti-1",
+      "companyId": "firma-denizli-oto",
+      "productId": "renault-clio-4-sol-far",
+      "supplierId": "tedarikci-1",
+      "warehouseId": "depo-ana",
+      "documentNo": "IRS-2026-001",
+      "purchaseDate": "2026-06-20",
+      "lotNumber": "LOT-RF-001",
+      "boxCount": 1,
+      "unitsPerBox": 3,
+      "totalQuantity": 3,
+      "unitPurchasePrice": 50,
+      "boxPurchasePrice": 150,
+      "taxRate": 20,
+      "discountRate": 0,
+      "extraCost": 0,
+      "remainingQuantity": 0,
+      "createdBy": "user-admin",
+      "createdAt": "2026-06-20T09:00:00.000Z",
+      "updatedAt": "2026-07-12T08:19:28.513Z"
+    },
+    {
+      "id": "parti-2",
+      "companyId": "firma-denizli-oto",
+      "productId": "renault-clio-4-sol-far",
+      "supplierId": "tedarikci-1",
+      "warehouseId": "depo-ana",
+      "documentNo": "IRS-2026-002",
+      "purchaseDate": "2026-06-24",
+      "lotNumber": "LOT-RF-002",
+      "boxCount": 2,
+      "unitsPerBox": 5,
+      "totalQuantity": 10,
+      "unitPurchasePrice": 65,
+      "boxPurchasePrice": 325,
+      "taxRate": 20,
+      "discountRate": 0,
+      "extraCost": 0,
+      "remainingQuantity": 10,
+      "createdBy": "user-admin",
+      "createdAt": "2026-06-24T09:00:00.000Z",
+      "updatedAt": "2026-06-24T09:00:00.000Z"
+    },
+    {
+      "id": "parti-3",
+      "companyId": "firma-denizli-oto",
+      "productId": "fiat-egea-on-tampon",
+      "supplierId": "tedarikci-1",
+      "warehouseId": "depo-kaporta",
+      "documentNo": "IRS-2026-003",
+      "purchaseDate": "2026-06-25",
+      "lotNumber": "LOT-FT-001",
+      "boxCount": 1,
+      "unitsPerBox": 5,
+      "totalQuantity": 5,
+      "unitPurchasePrice": 1200,
+      "boxPurchasePrice": 6000,
+      "taxRate": 20,
+      "discountRate": 5,
+      "extraCost": 250,
+      "remainingQuantity": 5,
+      "createdBy": "user-admin",
+      "createdAt": "2026-06-25T10:00:00.000Z",
+      "updatedAt": "2026-06-25T10:00:00.000Z"
+    }
+  ],
+  "stockMovements": [
+    {
+      "id": "hareket-1",
+      "companyId": "firma-denizli-oto",
+      "productId": "renault-clio-4-sol-far",
+      "stockBatchId": "parti-1",
+      "type": "Mal kabul",
+      "previousQuantity": 0,
+      "changeQuantity": 3,
+      "newQuantity": 3,
+      "relatedRecordType": "purchase_receipt",
+      "relatedRecordId": "seed",
+      "description": "İlk stok girişi",
+      "createdBy": "user-admin",
+      "createdAt": "2026-06-20T09:00:00.000Z"
+    },
+    {
+      "id": "hareket-1783844368514-8fe2a7",
+      "companyId": "firma-denizli-oto",
+      "productId": "renault-clio-4-sol-far",
+      "stockBatchId": "parti-1",
+      "type": "Perakende satış",
+      "previousQuantity": 3,
+      "changeQuantity": -3,
+      "newQuantity": 0,
+      "relatedRecordType": "sale",
+      "relatedRecordId": "satis-1783844368513-c80646",
+      "description": "SAT-2026-00001",
+      "createdBy": "user-admin",
+      "createdAt": "2026-07-12T08:19:28.513Z"
+    }
+  ],
+  "purchaseReceipts": [],
+  "purchaseReceiptItems": [],
+  "sales": [
+    {
+      "id": "satis-1783844368513-c80646",
+      "companyId": "firma-denizli-oto",
+      "warehouseId": "depo-ana",
+      "customerId": null,
+      "cashierId": "user-admin",
+      "saleNumber": "SAT-2026-00001",
+      "saleDate": "2026-07-12T08:19:28.513Z",
+      "subtotal": 11550,
+      "totalDiscount": 0,
+      "totalTax": 2310,
+      "grandTotal": 11550,
+      "totalCost": 150,
+      "grossProfit": 11400,
+      "profitRate": 98.7012987012987,
+      "paymentType": "Nakit",
+      "cashAmount": 11550,
+      "cardAmount": 0,
+      "receivedAmount": 12000,
+      "changeAmount": 450,
+      "status": "Tamamlandı",
+      "description": "",
+      "cancelledBy": null,
+      "cancelReason": null,
+      "cancelledAt": null,
+      "createdAt": "2026-07-12T08:19:28.513Z"
+    }
+  ],
+  "saleItems": [
+    {
+      "id": "satis-kalem-1783844368514-bd37aa",
+      "companyId": "firma-denizli-oto",
+      "saleId": "satis-1783844368513-c80646",
+      "productId": "renault-clio-4-sol-far",
+      "barcode": "868000000001",
+      "productName": "Renault Clio 4 Sol Far",
+      "quantity": 3,
+      "unitSalePrice": 3850,
+      "discount": 0,
+      "tax": 2310,
+      "lineTotal": 11550,
+      "lineCost": 150,
+      "lineProfit": 11400
+    }
+  ],
+  "saleItemBatches": [
+    {
+      "id": "satis-parti-1783844368514-9ffd75",
+      "companyId": "firma-denizli-oto",
+      "saleItemId": "satis-kalem-1783844368514-bd37aa",
+      "stockBatchId": "parti-1",
+      "usedQuantity": 3,
+      "unitPurchasePrice": 50,
+      "totalCost": 150
+    }
+  ],
+  "payments": [
+    {
+      "id": "odeme-1783844368514-1512f9",
+      "companyId": "firma-denizli-oto",
+      "saleId": "satis-1783844368513-c80646",
+      "paymentType": "Nakit",
+      "cashAmount": 11550,
+      "cardAmount": 0,
+      "receivedAmount": 12000,
+      "changeAmount": 450,
+      "createdAt": "2026-07-12T08:19:28.513Z"
+    }
+  ]
+}

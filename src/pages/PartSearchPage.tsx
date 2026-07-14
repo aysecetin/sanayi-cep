@@ -3,8 +3,9 @@ import { useMemo, useState } from "react";
 import { useSearchParams } from "react-router-dom";
 import PartCard from "../components/PartCard";
 import SearchPanel from "../components/SearchPanel";
-import { brands, parts } from "../data/mockData";
+import { brands, parts, sellers } from "../data/mockData";
 import { PartType, StockStatus } from "../types";
+import { getPublicParts } from "../utils/approval";
 
 export default function PartSearchPage() {
   const [params] = useSearchParams();
@@ -18,7 +19,7 @@ export default function PartSearchPage() {
   const [maxPrice, setMaxPrice] = useState("");
 
   const filtered = useMemo(() => {
-    return parts.filter((part) => {
+    return getPublicParts(parts, sellers).filter((part) => {
       const haystack = `${part.name} ${part.brand} ${part.model} ${part.compatibility}`.toLocaleLowerCase("tr-TR");
       return (
         haystack.includes(query.toLocaleLowerCase("tr-TR")) &&

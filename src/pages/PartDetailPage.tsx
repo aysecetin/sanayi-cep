@@ -3,13 +3,26 @@ import { Link, useParams } from "react-router-dom";
 import Badge from "../components/Badge";
 import PartCard from "../components/PartCard";
 import { parts, sellers } from "../data/mockData";
+import { getPublicParts, isApprovedSeller } from "../utils/approval";
 import { formatPrice, whatsappLink } from "../utils/format";
 
 export default function PartDetailPage() {
   const { id } = useParams();
-  const part = parts.find((item) => item.id === id) ?? parts[0];
-  const seller = sellers.find((item) => item.id === part.sellerId)!;
-  const similar = parts.filter((item) => item.id !== part.id && (item.brand === part.brand || item.type === part.type)).slice(0, 2);
+  const publicParts = getPublicParts(parts, sellers);
+  const part = publicParts.find((item) => item.id === id);
+  const seller = part ? sellers.find((item) => item.id === part.sellerId) : null;
+  const similar = part ? publicParts.filter((item) => item.id !== part.id && (item.brand === part.brand || item.type === part.type)).slice(0, 2) : [];
+
+  if (!part || !seller || !isApprovedSeller(sellers, part.sellerId)) {
+    return (
+      <section className="section">
+        <Link to="/parca-ara" className="inline-flex items-center gap-2 text-sm font-bold text-slate-600 hover:text-emerald-700"><ArrowLeft size={17} /> Arama sonuçlarına dön</Link>
+        <div className="empty-state mt-6">
+          Bu parça yayında değil. Güvenliğiniz için yalnızca onaylı parçacıların ürünleri gösterilir.
+        </div>
+      </section>
+    );
+  }
 
   return (
     <section className="section">

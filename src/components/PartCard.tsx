@@ -2,11 +2,17 @@ import { Eye, MapPin, MessageCircle } from "lucide-react";
 import { Link } from "react-router-dom";
 import { sellers } from "../data/mockData";
 import { Part } from "../types";
+import { isApprovedSeller } from "../utils/approval";
 import { formatPrice, whatsappLink } from "../utils/format";
 import Badge from "./Badge";
 
 export default function PartCard({ part }: { part: Part }) {
-  const seller = sellers.find((item) => item.id === part.sellerId)!;
+  const seller = sellers.find((item) => item.id === part.sellerId);
+
+  if (!seller || !isApprovedSeller(sellers, part.sellerId) || !part.visible) {
+    return null;
+  }
+
   return (
     <article className="card grid gap-4">
       <div className="flex flex-wrap items-start justify-between gap-3">

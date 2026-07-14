@@ -72,3 +72,125 @@ export interface WarehouseItem {
   movementType: MovementType;
   note: string;
 }
+
+export interface Supplier {
+  id: string;
+  companyId: string;
+  name: string;
+  phone: string;
+}
+
+export interface Warehouse {
+  id: string;
+  companyId: string;
+  name: string;
+  location: string;
+}
+
+export interface Customer {
+  id: string;
+  companyId: string;
+  name: string;
+  phone: string;
+}
+
+export interface InventoryProduct {
+  id: string;
+  companyId: string;
+  barcode: string;
+  oemCode: string;
+  productCode: string;
+  name: string;
+  brand: string;
+  vehicleBrand: string;
+  vehicleModel: string;
+  category: string;
+  shelfLocation: string;
+  minimumStock: number;
+  salePrice: number;
+  taxRate: number;
+  totalStock: number;
+  reservedStock: number;
+  availableStock: number;
+  lastPurchasePrice: number;
+  lastPurchaseDate: string | null;
+  stockStatus: "Yeterli" | "Minimum stok" | "Tükendi";
+  batches: StockBatch[];
+}
+
+export interface StockBatch {
+  id: string;
+  companyId: string;
+  productId: string;
+  supplierId: string;
+  warehouseId: string;
+  documentNo: string;
+  purchaseDate: string;
+  lotNumber: string;
+  boxCount: number;
+  unitsPerBox: number;
+  totalQuantity: number;
+  unitPurchasePrice: number;
+  boxPurchasePrice: number;
+  taxRate: number;
+  discountRate: number;
+  extraCost: number;
+  remainingQuantity: number;
+  createdBy: string;
+  createdAt: string;
+  updatedAt: string;
+}
+
+export interface StockMovement {
+  id: string;
+  companyId: string;
+  productId: string;
+  stockBatchId: string;
+  type: string;
+  previousQuantity: number;
+  changeQuantity: number;
+  newQuantity: number;
+  relatedRecordType: string;
+  relatedRecordId: string;
+  description: string;
+  createdBy: string;
+  createdAt: string;
+}
+
+export interface SaleRecord {
+  id: string;
+  companyId: string;
+  saleNumber: string;
+  saleDate: string;
+  customerId: string | null;
+  cashierId: string;
+  subtotal: number;
+  totalDiscount: number;
+  totalTax: number;
+  grandTotal: number;
+  totalCost: number;
+  grossProfit: number;
+  profitRate: number;
+  paymentType: "Nakit" | "Kart" | "Nakit + Kart";
+  cashAmount: number;
+  cardAmount: number;
+  receivedAmount: number;
+  changeAmount: number;
+  status: "Tamamlandı" | "İptal";
+  items?: SaleItem[];
+}
+
+export interface SaleItem {
+  id: string;
+  saleId: string;
+  productId: string;
+  barcode: string;
+  productName: string;
+  quantity: number;
+  unitSalePrice: number;
+  discount: number;
+  tax: number;
+  lineTotal: number;
+  lineCost: number;
+  lineProfit: number;
+}

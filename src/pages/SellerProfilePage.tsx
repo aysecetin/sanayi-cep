@@ -3,12 +3,23 @@ import { Link, useParams } from "react-router-dom";
 import Badge from "../components/Badge";
 import PartCard from "../components/PartCard";
 import { parts, sellers } from "../data/mockData";
+import { getPublicParts } from "../utils/approval";
 import { whatsappLink } from "../utils/format";
 
 export default function SellerProfilePage() {
   const { id } = useParams();
   const seller = sellers.find((item) => item.id === id) ?? sellers[0];
-  const featured = parts.filter((item) => item.sellerId === seller.id);
+  const featured = getPublicParts(parts, sellers).filter((item) => item.sellerId === seller.id);
+
+  if (!seller.approved) {
+    return (
+      <section className="section">
+        <div className="empty-state">
+          Bu dükkan henüz onay sürecinde. Güvenliğiniz için yalnızca onaylı parçacı profilleri yayında gösterilir.
+        </div>
+      </section>
+    );
+  }
 
   return (
     <section className="section">
