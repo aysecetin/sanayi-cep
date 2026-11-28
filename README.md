@@ -3,7 +3,7 @@
 **A marketplace and shop-management prototype for small auto spare-part shops.**
 Customers search for a part online instead of walking from shop to shop; shop owners get a digital storefront and only the back-office modules they actually need.
 
-**Live demo:** [otoparca-bul.vercel.app](https://otoparca-bul.vercel.app) (storefront only; the shop panel needs the local API, see [Run it locally](#run-it-locally))
+**Live demo:** [otoparca-bul.vercel.app](https://otoparca-bul.vercel.app) · shop panel: [otoparca-bul.vercel.app/panel](https://otoparca-bul.vercel.app/panel) (sign in with the demo seller account). The demo data resets from time to time.
 
 *[Türkçe açıklama aşağıda](#türkçe)*
 
@@ -52,7 +52,7 @@ The logic lives in [`server/fifo.js`](server/fifo.js) and is covered by tests in
 
 React 19 · TypeScript · Vite · Tailwind CSS · React Router · Node.js HTTP API · Node test runner
 
-The API keeps data in a JSON file (`server/data/database.json`) behind its own module, so it can move to SQLite or PostgreSQL without touching the frontend.
+The API keeps data in a JSON file (`server/data/database.json`) behind its own module, so it can move to SQLite or PostgreSQL without touching the frontend. The same request handler ([`server/app.js`](server/app.js)) runs as a local Node server and as a Vercel serverless function ([`api/handler.js`](api/handler.js)) for the live demo.
 
 ### API
 
@@ -84,7 +84,7 @@ No real payments or POS integration (card is recorded as a payment type only), d
 **Küçük oto yedek parça dükkânları için pazar yeri ve dükkân yönetimi prototipi.**
 Müşteri parçayı dükkân dükkân dolaşmak yerine internetten arar; dükkân sahibi dijital bir vitrin ve yalnızca gerçekten ihtiyaç duyduğu arka ofis modüllerini alır.
 
-**Canlı demo:** [otoparca-bul.vercel.app](https://otoparca-bul.vercel.app) (yalnızca vitrin; dükkân paneli yerel API ile çalışır, aşağıdaki çalıştırma adımlarına bakın)
+**Canlı demo:** [otoparca-bul.vercel.app](https://otoparca-bul.vercel.app) · dükkân paneli: [otoparca-bul.vercel.app/panel](https://otoparca-bul.vercel.app/panel) (demo parçacı hesabıyla giriş yapın). Demo verileri zaman zaman sıfırlanır.
 
 ### Arka plan
 
@@ -121,7 +121,7 @@ Bu mantık [`server/fifo.js`](server/fifo.js) dosyasında ve [`server/fifo.test.
 
 React 19 · TypeScript · Vite · Tailwind CSS · React Router · Node.js HTTP API · Node test runner
 
-API verileri kendi modülünün arkasında bir JSON dosyasında (`server/data/database.json`) tutuyor; bu sayede ön yüze dokunmadan SQLite veya PostgreSQL'e geçilebilir.
+API verileri kendi modülünün arkasında bir JSON dosyasında (`server/data/database.json`) tutuyor; bu sayede ön yüze dokunmadan SQLite veya PostgreSQL'e geçilebilir. Aynı istek işleyici ([`server/app.js`](server/app.js)) hem yerelde Node sunucusu olarak hem de canlı demoda Vercel serverless fonksiyonu ([`api/handler.js`](api/handler.js)) olarak çalışıyor.
 
 ### Yerelde çalıştırma
 
