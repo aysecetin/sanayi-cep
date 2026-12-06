@@ -9,6 +9,8 @@ Customers search for a part online instead of walking from shop to shop; shop ow
 
 *[Türkçe açıklama aşağıda](#türkçe)*
 
+> **Status: clickable prototype, not a commercial product.** No real payments or POS integration, demo sign-in only, and some storefront pages still use mock data ([details](#prototype-limits)).
+
 ![Sanayi Cep home page](public/sanayi-hero.png)
 
 ## Background
@@ -87,6 +89,8 @@ No real payments or POS integration (card is recorded as a payment type only), d
 Müşteri parçayı dükkân dükkân dolaşmak yerine internetten arar; dükkân sahibi dijital bir vitrin ve yalnızca gerçekten ihtiyaç duyduğu arka ofis modüllerini alır.
 
 **Canlı demo:** [otoparca-bul.vercel.app](https://otoparca-bul.vercel.app) · dükkân paneli: [otoparca-bul.vercel.app/panel](https://otoparca-bul.vercel.app/panel) (demo parçacı hesabıyla giriş yapın). Demo verileri zaman zaman sıfırlanır.
+
+> **Durum: tıklanabilir prototip, ticari ürün değil.** Gerçek ödeme veya POS entegrasyonu yok, giriş yalnızca demo, bazı vitrin sayfaları hâlâ sahte veri kullanıyor ([ayrıntılar](#prototip-sınırları)).
 
 ### Arka plan
 
