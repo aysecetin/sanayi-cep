@@ -1,5 +1,7 @@
 # Sanayi Cep
 
+[![CI](https://github.com/aysecetin/sanayi-cep/actions/workflows/ci.yml/badge.svg)](https://github.com/aysecetin/sanayi-cep/actions/workflows/ci.yml) [![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
+
 **A marketplace and shop-management prototype for small auto spare-part shops.**
 Customers search for a part online instead of walking from shop to shop; shop owners get a digital storefront and only the back-office modules they actually need.
 
